@@ -37,6 +37,9 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Clippy check
         run: cargo clippy --all-targets --all-features -- -D warnings
+      # All features except tokio-rt, hickory-dns (needs a Tokio runtime) and prefix-symbols.
+      - name: Clippy check (compio-rt)
+        run: cargo clippy --all-targets --no-default-features --features compio-rt,webpki-roots,chromium-roots,http2,socks,stream,cookies,cookies-psl,gzip,brotli,zstd,deflate,json,form,query,multipart,charset,system-proxy,tracing,parking_lot -- -D warnings
 
   docs:
     name: Docs
@@ -91,7 +94,9 @@ jobs:
         feature-set:
           - "" # default (tokio-rt)
           - "--no-default-features --features tokio-rt,webpki-roots" # HTTP/1 only
-          - "--features compio-rt"
+          - "--no-default-features --features compio-rt,webpki-roots" # compio-rt HTTP/1 only
+          # All features except tokio-rt, hickory-dns (needs a Tokio runtime) and prefix-symbols.
+          - "--no-default-features --features compio-rt,webpki-roots,chromium-roots,http2,socks,stream,cookies,cookies-psl,gzip,brotli,zstd,deflate,json,form,query,multipart,charset,system-proxy,tracing,parking_lot"
           - "--all-features"
           - "--features form"
           - "--features query"
